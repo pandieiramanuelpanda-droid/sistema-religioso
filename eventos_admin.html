@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciar Eventos</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;margin:0;}
+    header {
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:22px;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:30px;max-width:900px;margin:auto;}
+    form {background:white;padding:20px;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    input, textarea {width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;}
+    .btn {background:#003366;color:white;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;}
+    .btn:hover {background:gold;color:#003366;}
+    .lista {margin-top:20px;}
+    .item {
+      background:#eef;
+      padding:15px;
+      margin:8px 0;
+      border-radius:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+    .item img {width:60px;height:40px;object-fit:cover;border-radius:6px;margin-right:10px;}
+    .item button {
+      border:none;
+      padding:6px 12px;
+      border-radius:6px;
+      cursor:pointer;
+      margin-left:5px;
+      color:white;
+    }
+    .item .editar {background:#006400;}
+    .item .editar:hover {background:#009900;}
+    .item .remover {background:#c00;}
+    .item .remover:hover {background:#900;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="admin.html" class="voltar">⬅ Voltar</a>
+    Gerenciar Eventos
+  </header>
+  <div class="main">
+    <form id="formEvento">
+      <input type="text" id="tituloEvento" placeholder="Título do Evento" required>
+      <input type="date" id="dataEvento" required>
+      <input type="text" id="localEvento" placeholder="Local do Evento" required>
+      <input type="text" id="instituicaoEvento" placeholder="Instituição Responsável" required>
+      <input type="file" id="fotoEvento" accept="image/*">
+      <textarea id="descEvento" placeholder="Descrição do Evento"></textarea>
+      <button class="btn" type="submit">Cadastrar Evento</button>
+    </form>
+
+    <h2>Lista de Eventos</h2>
+    <p id="total"></p>
+    <div class="lista" id="listaEventos"></div>
+  </div>
+
+  <script>
+    function salvarLista(chave, lista){ localStorage.setItem(chave, JSON.stringify(lista)); }
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    let eventos = carregarLista("eventos");
+    let editIndex = null;
+
+    function atualizarEventos(){
+      document.getElementById("total").innerHTML =
+        `<strong>Total de Eventos cadastrados:</strong> ${eventos.length}`;
+
+      document.getElementById("listaEventos").innerHTML = eventos.map((e, idx) => 
+        `<div class="item">
+          <div style="display:flex;align-items:center;">
+            ${e.foto ? `<img src="${e.foto}" alt="${e.titulo}">` : ""}
+            <div>
+              <strong>${e.titulo}</strong> - ${e.data}<br>
+              <small>Local: ${e.local}</small><br>
+              <small>Instituição: ${e.instituicao}</small><br>
+              <small>${e.desc}</small>
+            </div>
+          </div>
+          <div>
+            <button class="editar" onclick="editarEvento(${idx})">Editar</button>
+            <button class="remover" onclick="removerEvento(${idx})">Remover</button>
+          </div>
+        </div>`).join("");
+    }
+
+    document.getElementById("formEvento").addEventListener("submit", e=>{
+      e.preventDefault();
+      let file = document.getElementById("fotoEvento").files[0];
+      let reader = new FileReader();
+      reader.onload = function(){
+        let novoEvento = {
+          titulo: document.getElementById("tituloEvento").value,
+          data: document.getElementById("dataEvento").value,
+          local: document.getElementById("localEvento").value,
+          instituicao: document.getElementById("instituicaoEvento").value,
+          foto: reader.result,
+          desc: document.getElementById("descEvento").value
+        };
+        if(editIndex !== null){
+          eventos[editIndex] = novoEvento;
+          editIndex = null;
+        } else {
+          eventos.push(novoEvento);
+        }
+        salvarLista("eventos", eventos);
+        atualizarEventos();
+        e.target.reset();
+      };
+      if(file){ reader.readAsDataURL(file); }
+      else {
+        let novoEvento = {
+          titulo: document.getElementById("tituloEvento").value,
+          data: document.getElementById("dataEvento").value,
+          local: document.getElementById("localEvento").value,
+          instituicao: document.getElementById("instituicaoEvento").value,
+          foto: editIndex !== null ? eventos[editIndex].foto : "",
+          desc: document.getElementById("descEvento").value
+        };
+        if(editIndex !== null){
+          eventos[editIndex] = novoEvento;
+          editIndex = null;
+        } else {
+          eventos.push(novoEvento);
+        }
+        salvarLista("eventos", eventos);
+        atualizarEventos();
+        e.target.reset();
+      }
+    });
+
+    function removerEvento(index){
+      eventos.splice(index,1);
+      salvarLista("eventos", eventos);
+      atualizarEventos();
+    }
+
+    function editarEvento(index){
+      let e = eventos[index];
+      document.getElementById("tituloEvento").value = e.titulo;
+      document.getElementById("dataEvento").value = e.data;
+      document.getElementById("localEvento").value = e.local;
+      document.getElementById("instituicaoEvento").value = e.instituicao;
+      document.getElementById("descEvento").value = e.desc;
+      editIndex = index;
+    }
+
+    atualizarEventos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Instituições Religiosas</title>
+  <style>
+    body {
+      font-family:"Segoe UI",Arial,sans-serif;
+      background:linear-gradient(135deg,#003366,#0055aa);
+      margin:0;
+      color:#fff;
+    }
+    header {
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      padding:20px;
+      text-align:center;
+      font-size:24px;
+      font-weight:bold;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:gold;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:#fff;}
+    .main {padding:40px;max-width:1000px;margin:auto;}
+    .lista {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+    .card {
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:15px;
+      padding:20px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.2);
+      transition:transform 0.3s;
+      text-align:center;
+    }
+    .card:hover {transform:translateY(-8px);}
+    .card img {
+      width:80%;
+      height:160px;
+      object-fit:cover;
+      border-radius:10px;
+      margin-bottom:10px;
+      display:block;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .card h3 {margin:10px 0;color:#fff;}
+    .card p {color:#ddd;font-size:14px;}
+    a {color:gold;text-decoration:none;font-weight:bold;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="voltar">⬅ Voltar à Página Inicial</a>
+    Instituições Religiosas
+  </header>
+  <div class="main">
+    <h2>Lista de Instituições</h2>
+    <p id="total"></p>
+    <div class="lista" id="listaInstituicoes"></div>
+  </div>
+
+  <script>
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    // Lista fixa de 23 instituições
+    let instituicoesFixas = [
+      {nome:"Igreja Católica Apostólica Romana", local:"Angola", desc:"Igreja católica tradicional.", foto:"img/catolica.png"},
+      {nome:"Igreja Adventista do Sétimo Dia", local:"Angola", desc:"Igreja adventista.", foto:"img/adventista.jpg"},
+      {nome:"Igreja Assembleia de Deus", local:"Angola", desc:"Igreja Assembleia de Deus.", foto:"img/assembleia.jpg"},
+      {nome:"Igreja Assembleia de Deus Pentecostal", local:"Angola", desc:"Assembleia de Deus Pentecostal.", foto:"img/assembleia-pentecostal.jpg"},
+      {nome:"Igreja Universal do Reino de Deus (IURD)", local:"Angola", desc:"Igreja neopentecostal internacional.", foto:"img/iurd.jpg"},
+      {nome:"Igreja Mundial do Poder de Deus", local:"Angola", desc:"Igreja mundial neopentecostal.", foto:"img/mundial.jpg"},
+      {nome:"Igreja Tocoísta", local:"Angola", desc:"Igreja Tocoísta com origem angolana.", foto:"img/tocoi.jpg"},
+  
+      {nome:"Igreja Kimbanguista", local:"Angola", desc:"Igreja africana independente.", foto:"img/kimbanguista.jpg"},
+      {nome:"Igreja Evangélica Pentecostal de Angola (IEPA)", local:"Angola", desc:"Instituição evangélica pentecostal.", foto:"img/iepa.jpg"},
+      {nome:"Igreja Evangélica Congregacional em Angola (IECA)", local:"Angola", desc:"Congregacional histórica.", foto:"img/ieca.jpg"},
+      {nome:"Igreja Evangélica de Angola (IEA)", local:"Angola", desc:"Igreja evangélica histórica.", foto:"img/iea.jpg"},
+      {nome:"Igreja Evangélica Reformada de Angola (IERA)", local:"Angola", desc:"Igreja reformada evangélica.", foto:"img/iera.jpg"},
+      {nome:"Igreja Evangélica Luterana de Angola (IELA)", local:"Angola", desc:"Igreja luterana evangélica.", foto:"img/iela.jpg"},
+      {nome:"Igreja Evangélica Baptista em Angola", local:"Angola", desc:"Igreja batista evangélica.", foto:"img/baptista.jpg"},
+      {nome:"Igreja Evangélica Presbiteriana em Angola", local:"Angola", desc:"Igreja presbiteriana evangélica.", foto:"img/presbiteriana.jpg"},
+      {nome:"Igreja Metodista Unida em Angola", local:"Angola", desc:"Igreja metodista unida.", foto:"img/metodista.jpg"},
+      {nome:"Igreja do Nazareno", local:"Angola", desc:"Igreja do Nazareno.", foto:"img/nazareno.jpg"},
+     
+      
+      {nome:"Testemunhas de Jeová", local:"Angola", desc:"Comunidade cristã conhecida como Testemunhas de Jeová.", foto:"img/jeova.jpg"},
+      {nome:"Igreja Pentecostal Nova Jerusalém", local:"Angola", desc:"Igreja pentecostal inspirada na Nova Jerusalém.", foto:"img/nova-jerusalem.jpg"},      
+      
+      {nome:"Igreja Pentecostal Deus é Amor", local:"Angola", desc:"Igreja pentecostal Deus é Amor.", foto:"img/deus-amor.jpg"},
+      {nome:"Igreja Apostólica de Angola", local:"Angola", desc:"Instituição apostólica angolana.", foto:"img/apostolica.jpg"},
+      {nome:"Igreja Evangélica Missionária", local:"Angola", desc:"Igreja missionária evangélica.", foto:"img/missionaria.jpg"},
+      
+      {nome:"Igreja Ministério da Paz", local:"Angola", desc:"Ministério da Paz.", foto:"img/ministerio-paz.jpg"},
+    ];
+
+    // Junta os dados fixos com os do localStorage
+    let instituicoes = instituicoesFixas.concat(carregarLista("instituicoes"));
+
+    function atualizarInstituicoes(){
+      // Mostrar total de instituições
+      document.getElementById("total").innerHTML =
+        `<strong>Total de Instituições em Angola:</strong> ${instituicoes.length}`;
+
+      // Renderizar os cards
+      document.getElementById("listaInstituicoes").innerHTML = instituicoes.map(i => `
+        <div class="card">
+          <img src="${i.foto}" alt="${i.nome}">
+          <h3>${i.nome}</h3>
+          <p><strong>Local:</strong> ${i.local}</p>
+          <p>${i.desc}</p>
+        </div>`).join("");
+    }
+
+    atualizarInstituicoes();
+  </script>
+</body>
+</html>

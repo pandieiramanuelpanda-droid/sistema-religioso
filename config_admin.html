@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Configurações</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;margin:0;transition:background 0.3s,color 0.3s;}
+    header {background:#003366;color:white;padding:20px;text-align:center;font-size:22px;}
+    .main {padding:30px;max-width:800px;margin:auto;}
+    .card {background:white;padding:20px;margin:15px 0;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    label {display:block;margin:10px 0 5px;font-weight:bold;}
+    select, input[type="checkbox"], input[type="text"], input[type="file"] {
+      margin:8px 0;padding:8px;border:1px solid #ccc;border-radius:8px;width:100%;
+    }
+    .btn {background:#003366;color:white;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;}
+    .btn:hover {background:gold;color:#003366;}
+    .dark {background:#222;color:#eee;}
+    .dark .card {background:#333;color:#eee;}
+  </style>
+</head>
+<body>
+  <header>Configurações do Sistema</header>
+  <div class="main">
+
+    <!-- Tema -->
+    <div class="card">
+      <label for="tema">Tema:</label>
+      <select id="tema">
+        <option value="claro">Claro</option>
+        <option value="escuro">Escuro</option>
+      </select>
+    </div>
+
+    <!-- Idioma -->
+    <div class="card">
+      <label for="idioma">Idioma:</label>
+      <select id="idioma">
+        <option value="pt">Português</option>
+        <option value="en">Inglês</option>
+        <option value="fr">Francês</option>
+        <option value="es">Espanhol</option>
+      </select>
+    </div>
+
+    <!-- Notificações -->
+    <div class="card">
+      <label><input type="checkbox" id="notificacoes"> Ativar notificações</label>
+    </div>
+
+    <!-- Perfil -->
+    <div class="card">
+      <label for="nomeAdmin">Nome do Administrador:</label>
+      <input type="text" id="nomeAdmin" placeholder="Digite seu nome">
+      <label for="fotoAdmin">Foto de Perfil:</label>
+      <input type="file" id="fotoAdmin" accept="image/*">
+    </div>
+
+    <!-- Dados -->
+    <div class="card">
+      <button class="btn" onclick="limparDados()">🗑️ Limpar Dados Salvos</button>
+    </div>
+
+    <p><a href="admin.html">⬅ Voltar ao Painel</a></p>
+  </div>
+
+  <script>
+    // Carregar preferências
+    function carregarConfig(){
+      let tema = localStorage.getItem("tema") || "claro";
+      document.getElementById("tema").value = tema;
+      if(tema === "escuro"){ document.body.classList.add("dark"); }
+
+      let idioma = localStorage.getItem("idioma") || "pt";
+      document.getElementById("idioma").value = idioma;
+
+      let notificacoes = localStorage.getItem("notificacoes") === "true";
+      document.getElementById("notificacoes").checked = notificacoes;
+
+      let nomeAdmin = localStorage.getItem("nomeAdmin") || "";
+      document.getElementById("nomeAdmin").value = nomeAdmin;
+    }
+
+    // Salvar preferências
+    document.getElementById("tema").addEventListener("change", e=>{
+      localStorage.setItem("tema", e.target.value);
+      document.body.classList.toggle("dark", e.target.value === "escuro");
+    });
+
+    document.getElementById("idioma").addEventListener("change", e=>{
+      localStorage.setItem("idioma", e.target.value);
+    });
+
+    document.getElementById("notificacoes").addEventListener("change", e=>{
+      localStorage.setItem("notificacoes", e.target.checked);
+    });
+
+    document.getElementById("nomeAdmin").addEventListener("input", e=>{
+      localStorage.setItem("nomeAdmin", e.target.value);
+    });
+
+    document.getElementById("fotoAdmin").addEventListener("change", e=>{
+      let file = e.target.files[0];
+      let reader = new FileReader();
+      reader.onload = function(){
+        localStorage.setItem("fotoAdmin", reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function limparDados(){
+      localStorage.clear();
+      alert("Todos os dados foram apagados!");
+      location.reload();
+    }
+
+    carregarConfig();
+  </script>
+  <script>
+  function aplicarConfiguracoes(){
+    // Tema
+    let tema = localStorage.getItem("tema") || "claro";
+    document.body.classList.toggle("dark", tema === "escuro");
+
+    // Idioma (exemplo simples)
+    let idioma = localStorage.getItem("idioma") || "pt";
+    if(idioma === "en"){
+      document.querySelector("header").innerText = "System Settings";
+    } else if(idioma === "fr"){
+      document.querySelector("header").innerText = "Paramètres du système";
+    } else if(idioma === "es"){
+      document.querySelector("header").innerText = "Configuraciones del sistema";
+    }
+
+    // Perfil
+    let nomeAdmin = localStorage.getItem("nomeAdmin");
+    let fotoAdmin = localStorage.getItem("fotoAdmin");
+    if(nomeAdmin){
+      let h = document.querySelector("header");
+      h.innerHTML += `<div style="margin-top:10px;font-size:14px;">👤 ${nomeAdmin}</div>`;
+    }
+    if(fotoAdmin){
+      let h = document.querySelector("header");
+      h.innerHTML += `<img src="${fotoAdmin}" alt="Perfil" style="width:40px;height:40px;border-radius:50%;margin-top:10px;">`;
+    }
+
+    // Notificações
+    let notificacoes = localStorage.getItem("notificacoes") === "true";
+    if(notificacoes){
+      console.log("🔔 Notificações estão ativadas");
+    }
+  }
+
+  aplicarConfiguracoes();
+</script>
+
+</body>
+</html>

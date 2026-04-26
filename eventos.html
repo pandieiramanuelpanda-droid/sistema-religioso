@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eventos Religiosos</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;margin:0;}
+    header {
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:24px;
+      font-weight:bold;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:40px;max-width:1000px;margin:auto;}
+    .lista {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .card {
+      background:#f4f6f9;
+      border-radius:15px;
+      padding:20px;
+      box-shadow:8px 8px 16px #c5c9cc, -8px -8px 16px #ffffff;
+      transition:transform 0.3s;
+      text-align:center;
+    }
+    .card:hover {transform:translateY(-8px);}
+    .card img {
+      width:100%;height:160px;object-fit:cover;
+      border-radius:10px;margin-bottom:10px;
+    }
+    .card h3 {margin:10px 0;color:#003366;}
+    .card p {color:#555;font-size:14px;}
+    a {color:#003366;text-decoration:none;font-weight:bold;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="voltar">⬅ Voltar à Página Inicial</a>
+    Eventos Religiosos
+  </header>
+  <div class="main">
+    <h2>Lista de Eventos</h2>
+    <p id="total"></p>
+    <div class="lista" id="listaEventos"></div>
+  </div>
+
+  <script>
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    // Eventos fixos (lista ampliada)
+    let eventosFixos = [
+      {titulo:"Culto de Domingo", data:"2026-04-26", local:"Igreja Central", instituicao:"Assembleia de Deus", desc:"Culto semanal com louvor e pregação.", foto:"img/evento1.jpg"},
+      {titulo:"Retiro Espiritual", data:"2026-05-10", local:"Monte Sinai", instituicao:"Igreja Adventista", desc:"Dias de oração e reflexão.", foto:"img/evento2.jpg"},
+      {titulo:"Conferência da Juventude", data:"2026-06-01", local:"Centro Comunitário", instituicao:"IURD", desc:"Evento voltado para jovens cristãos.", foto:"img/evento3.jpg"},
+      {titulo:"Semana da Família", data:"2026-07-15", local:"Igreja Batista", instituicao:"Igreja Batista", desc:"Atividades voltadas para fortalecimento da família.", foto:"img/evento4.jpg"},
+      {titulo:"Encontro de Mulheres", data:"2026-08-20", local:"Salão Paroquial", instituicao:"Igreja Católica", desc:"Reunião especial para mulheres da comunidade.", foto:"img/evento5.jpg"},
+      {titulo:"Congresso de Missões", data:"2026-09-05", local:"Arena Cristã", instituicao:"Igreja Tocoísta", desc:"Congresso internacional de missões.", foto:"img/evento6.jpg"},
+      {titulo:"Festival de Louvor", data:"2026-10-12", local:"Praça Central", instituicao:"Igreja Metodista", desc:"Grande festival com bandas e corais.", foto:"img/evento7.jpg"},
+      {titulo:"Natal Solidário", data:"2026-12-24", local:"Comunidade Esperança", instituicao:"Igreja Universal", desc:"Distribuição de alimentos e celebração natalina.", foto:"img/evento8.jpg"}
+    ];
+
+    // Junta os fixos com os cadastrados via localStorage
+    let eventos = eventosFixos.concat(carregarLista("eventos"));
+
+    function atualizarEventos(){
+      // 👉 contador automático
+      document.getElementById("total").innerHTML =
+        `<strong>Total de Eventos:</strong> ${eventos.length}`;
+
+      document.getElementById("listaEventos").innerHTML = eventos.map(e => `
+        <div class="card">
+          ${e.foto ? `<img src="${e.foto}" alt="${e.titulo}">` : ""}
+          <h3>${e.titulo}</h3>
+          <p><strong>Data:</strong> ${e.data}</p>
+          <p><strong>Local:</strong> ${e.local}</p>
+          <p><strong>Instituição:</strong> ${e.instituicao}</p>
+          <p>${e.desc}</p>
+        </div>`).join("");
+    }
+
+    atualizarEventos();
+  </script>
+</body>
+</html>

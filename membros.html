@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Membros Religiosos</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;margin:0;}
+    header {
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:24px;
+      font-weight:bold;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:40px;max-width:1000px;margin:auto;}
+    .lista {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .card {
+      background:#f4f6f9;
+      border-radius:15px;
+      padding:20px;
+      box-shadow:8px 8px 16px #c5c9cc, -8px -8px 16px #ffffff;
+      transition:transform 0.3s;
+      text-align:center;
+    }
+    .card:hover {transform:translateY(-8px);}
+    .card img {
+      width:100%;height:160px;object-fit:cover;
+      border-radius:10px;margin-bottom:10px;
+    }
+    .card h3 {margin:10px 0;color:#003366;}
+    .card p {color:#555;font-size:14px;}
+    a {color:#003366;text-decoration:none;font-weight:bold;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="voltar">⬅ Voltar à Página Inicial</a>
+    Membros Religiosos
+  </header>
+  <div class="main">
+    <h2>Lista de Membros</h2>
+    <p id="total"></p>
+    <div class="lista" id="listaMembros"></div>
+  </div>
+
+  <script>
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    // Membros permanentes com instituição
+    let membrosFixos = [
+      {nome: "João Manuel", funcao: "Pastor", instituicao:"Igreja Católica", desc: "Líder espiritual da comunidade.", foto: "img/membro1.jpg"},
+      {nome: "Maria Silva", funcao: "Corista", instituicao:"Igreja Adventista", desc: "Participa no coral da igreja.", foto: "img/membro2.jpg"},
+      {nome: "Pedro Gomes", funcao: "Tesoureiro", instituicao:"Assembleia de Deus", desc: "Responsável pelas finanças da instituição.", foto: "img/membro3.jpg"},
+      {nome: "Ana Paula", funcao: "Secretária", instituicao:"IURD", desc: "Organiza documentos e agenda da igreja.", foto: "img/membro4.jpg"},
+      {nome: "Carlos Alberto", funcao: "Missionário", instituicao:"Igreja Tocoísta", desc: "Atua em missões evangelísticas.", foto: "img/membro5.jpg"}
+    ];
+
+    // Junta os fixos com os cadastrados via localStorage
+    let membros = membrosFixos.concat(carregarLista("membros"));
+
+    function atualizarMembros(){
+      // 👉 contador automático
+      document.getElementById("total").innerHTML =
+        `<strong>Total de Membros:</strong> ${membros.length}`;
+
+      document.getElementById("listaMembros").innerHTML = membros.map(m => `
+        <div class="card">
+          <img src="${m.foto}" alt="${m.nome}">
+          <h3>${m.nome}</h3>
+          <p><strong>Função:</strong> ${m.funcao}</p>
+          <p><strong>Instituição:</strong> ${m.instituicao}</p>
+          <p>${m.desc}</p>
+        </div>`).join("");
+    }
+
+    atualizarMembros();
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Área Restrita</title>
+  <style>
+    body {margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#333;}
+    header {
+      background:#003366;
+      color:white;
+      padding:15px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+    header h1 {margin:0;font-size:20px;}
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:15px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    nav a {color:white;margin:0 10px;text-decoration:none;font-weight:bold;}
+    nav a:hover {text-decoration:underline;color:gold;}
+    .lang-select {background:white;color:#003366;border:none;padding:5px;font-weight:bold;border-radius:5px;}
+    .main {padding:50px;text-align:center;}
+    .main h2 {color:#003366;}
+    .login-box {background:white;border:1px solid #ccc;border-radius:10px;max-width:400px;margin:20px auto;padding:20px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    .login-box input {width:90%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:5px;}
+    .btn-login {background:#003366;color:white;padding:10px 20px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;}
+    .btn-login:hover {background:gold;color:#003366;}
+    footer {background:#003366;color:white;text-align:center;padding:10px;margin-top:40px;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="voltar">⬅ Voltar à Página Inicial</a>
+    <h1>Portal das Instituições Religiosas</h1>
+    <div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="instituicoes.html">Instituições</a>
+        <a href="membros.html">Membros</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="relatorios.html">Relatórios</a>
+        <a href="doacoes.html">Doações</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <select class="lang-select" id="lang">
+        <option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="main">
+    <h2 id="tituloLogin">Login do Administrador</h2>
+    <div class="login-box">
+      <form onsubmit="return validarLogin()">
+        <input type="text" id="usuario" placeholder="Usuário" required>
+        <input type="password" id="senha" placeholder="Senha" required>
+        <button type="submit" class="btn-login" id="btnLogin">Entrar</button>
+      </form>
+      <p id="mensagem" style="color:red;"></p>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2026 - Pandieira Graciano Manuel</p></footer>
+
+  <script>
+    const traducoesLogin = {
+      pt: {titulo:"Login do Administrador",usuario:"Usuário",senha:"Senha",entrar:"Entrar"},
+      en: {titulo:"Administrator Login",usuario:"Username",senha:"Password",entrar:"Login"},
+      fr: {titulo:"Connexion Administrateur",usuario:"Utilisateur",senha:"Mot de passe",entrar:"Se connecter"}
+    };
+
+    function mudarIdiomaLogin(idioma){
+      const t = traducoesLogin[idioma];
+      document.getElementById("tituloLogin").innerText = t.titulo;
+      document.getElementById("usuario").placeholder = t.usuario;
+      document.getElementById("senha").placeholder = t.senha;
+      document.getElementById("btnLogin").innerText = t.entrar;
+    }
+
+    document.getElementById("lang").addEventListener("change",function(){
+      mudarIdiomaLogin(this.value);
+    });
+
+    document.addEventListener("DOMContentLoaded",function(){
+      mudarIdiomaLogin("pt");
+    });
+
+    function validarLogin(){
+      const usuario = document.getElementById("usuario").value;
+      const senha = document.getElementById("senha").value;
+
+      if(usuario === "panda" && senha === "1234"){
+        window.location.href = "admin.html";
+        return false;
+      } else {
+        document.getElementById("mensagem").style.color="red";
+        document.getElementById("mensagem").innerText="Usuário ou senha incorretos.";
+        return false;
+      }
+    }
+  </script>
+</body>
+</html>

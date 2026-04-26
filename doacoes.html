@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Doações</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#fff;margin:0;color:#333;}
+    header {
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:24px;
+      font-weight:bold;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:40px;max-width:1000px;margin:auto;}
+    .lista {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .card {
+      background:#fafafa;
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+      transition:transform 0.3s;
+      text-align:center;
+    }
+    .card:hover {transform:translateY(-5px);}
+    .card img {width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px;}
+    .card h3 {margin:10px 0;color:#003366;}
+    .card p {color:#555;font-size:14px;}
+    .valor {color:#008000;font-weight:bold;margin-bottom:8px;}
+    .resumo {margin-bottom:20px;font-size:16px;color:#003366;font-weight:bold;}
+    a {color:#003366;text-decoration:none;font-weight:bold;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="voltar">⬅ Voltar à Página Inicial</a>
+    Doações
+  </header>
+  <div class="main">
+    <h2>Lista de Doações</h2>
+    <p class="resumo" id="total"></p>
+    <p class="resumo" id="soma"></p>
+    <div class="lista" id="listaDoacoes"></div>
+  </div>
+
+  <script>
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    // Doações permanentes
+    let doacoesFixas = [
+      {nome: "Campanha Solidária - Luanda", valor: 50000, desc: "Doação destinada a famílias carentes em Luanda.", foto: "img/doacao1.jpg"},
+      {nome: "Projeto Esperança - Benguela", valor: 30000, desc: "Apoio a crianças em situação de vulnerabilidade.", foto: "img/doacao2.jpg"},
+      {nome: "Missão Vida - Huambo", valor: 45000, desc: "Doação para construção de escola comunitária.", foto: "img/doacao3.jpg"},
+      {nome: "Ação Cristã - Lubango", valor: 20000, desc: "Ajuda alimentar para comunidades rurais.", foto: "img/doacao4.jpg"},
+      {nome: "Fundo de Apoio - Cabinda", valor: 60000, desc: "Doação para assistência médica e hospitalar.", foto: "img/doacao5.jpg"}
+    ];
+
+    // Junta os fixos com os cadastrados via localStorage
+    let doacoes = doacoesFixas.concat(carregarLista("doacoes"));
+
+    function atualizarDoacoes(){
+      // 👉 contador automático
+      document.getElementById("total").innerHTML =
+        `📊 Total de Doações: ${doacoes.length}`;
+
+      // 👉 soma automática
+      let soma = doacoes.reduce((acc,d)=> acc + Number(d.valor || 0), 0);
+      document.getElementById("soma").innerHTML =
+        `💰 Soma Total: ${soma} Kz`;
+
+      document.getElementById("listaDoacoes").innerHTML = doacoes.map(d => `
+        <div class="card">
+          <img src="${d.foto}" alt="${d.nome}">
+          <h3>${d.nome}</h3>
+          <div class="valor">💰 ${d.valor} Kz</div>
+          <p>${d.desc}</p>
+        </div>`).join("");
+    }
+
+    atualizarDoacoes();
+  </script>
+
+  <script>
+  function aplicarConfiguracoes(){
+    let tema = localStorage.getItem("tema") || "claro";
+    document.body.classList.toggle("dark", tema === "escuro");
+
+    let idioma = localStorage.getItem("idioma") || "pt";
+    if(idioma === "en"){
+      document.querySelector("header").innerText = "System Settings";
+    } else if(idioma === "fr"){
+      document.querySelector("header").innerText = "Paramètres du système";
+    } else if(idioma === "es"){
+      document.querySelector("header").innerText = "Configuraciones del sistema";
+    }
+
+    let nomeAdmin = localStorage.getItem("nomeAdmin");
+    let fotoAdmin = localStorage.getItem("fotoAdmin");
+    if(nomeAdmin){
+      let h = document.querySelector("header");
+      h.innerHTML += `<div style="margin-top:10px;font-size:14px;">👤 ${nomeAdmin}</div>`;
+    }
+    if(fotoAdmin){
+      let h = document.querySelector("header");
+      h.innerHTML += `<img src="${fotoAdmin}" alt="Perfil" style="width:40px;height:40px;border-radius:50%;margin-top:10px;">`;
+    }
+
+    let notificacoes = localStorage.getItem("notificacoes") === "true";
+    if(notificacoes){
+      console.log("🔔 Notificações estão ativadas");
+    }
+  }
+
+  aplicarConfiguracoes();
+  </script>
+</body>
+</html>

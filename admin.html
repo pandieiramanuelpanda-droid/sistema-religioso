@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel do Administrador</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #003366, #0055aa);
+      color: #fff;
+      margin: 0;
+    }
+    header {
+      text-align: center;
+      padding: 30px;
+      font-size: 28px;
+      font-weight: bold;
+      backdrop-filter: blur(10px);
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px;
+      gap: 30px;
+    }
+    /* Glassmorphism Card */
+    .card-glass {
+      width: 250px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .card-glass:hover { transform: translateY(-10px); }
+    .card-glass h3 { margin-bottom: 15px; color: #fff; }
+    .card-glass a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #fff;
+      color: #003366;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .card-glass a:hover { background: gold; color: #003366; }
+
+    /* Neumorphism Card */
+    .card-neu {
+      width: 250px;
+      padding: 25px;
+      border-radius: 20px;
+      background: #f4f6f9;
+      color: #003366;
+      box-shadow: 8px 8px 16px #c5c9cc, -8px -8px 16px #ffffff;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .card-neu:hover { transform: translateY(-10px); }
+    .card-neu h3 { margin-bottom: 15px; }
+    .card-neu a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #003366;
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .card-neu a:hover { background: gold; color: #003366; }
+
+    .btn-voltar {
+      display:inline-block;
+      background:#fff;
+      color:#003366;
+      padding:10px 20px;
+      text-decoration:none;
+      border-radius:10px;
+      font-weight:bold;
+      margin:10px;
+      transition:background 0.3s;
+    }
+    .btn-voltar:hover { background:gold; color:#003366; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>Painel do Administrador</header>
+
+  <div class="grid">
+    <div class="card-glass">
+      <h3>Instituições</h3>
+      <p>Gerencie instituições religiosas.</p>
+      <a href="instituicoes_admin.html">Acessar</a>
+    </div>
+    <div class="card-neu">
+      <h3>Membros</h3>
+      <p>Gerencie membros e líderes.</p>
+      <a href="membros_admin.html">Acessar</a>
+    </div>
+    <div class="card-glass">
+      <h3>Eventos</h3>
+      <p>Gerencie eventos religiosos.</p>
+      <a href="eventos_admin.html">Acessar</a>
+    </div>
+    <div class="card-neu">
+      <h3>Doações</h3>
+      <p>Controle as contribuições.</p>
+      <a href="doacoes_admin.html">Acessar</a>
+    </div>
+    <div class="card-glass">
+      <h3>Configurações</h3>
+      <p>Ajuste idioma e tema.</p>
+      <a href="config_admin.html">Acessar</a>
+    </div>
+    <!-- Novo card de Relatórios -->
+    <div class="card-neu">
+      <h3>Relatórios</h3>
+      <p>Veja estatísticas e últimos registros.</p>
+      <a href="relatorio_admin.html">Acessar</a>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <a href="index.html" class="btn-voltar">⬅ Voltar à Página Inicial</a>
+    <a href="login.html" class="btn-voltar">⬅ Voltar ao Login</a>
+  </div>
+
+  <footer>&copy; 2026 - Pandieira Graciano Manuel</footer>
+</body>
+</html>

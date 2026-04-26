@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatórios</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;margin:0;}
+    header {
+      background:#003366;color:white;padding:20px;text-align:center;font-size:24px;font-weight:bold;position:relative;
+    }
+    header .voltar {
+      position:absolute;left:20px;top:20px;color:white;text-decoration:none;font-size:16px;font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:40px;max-width:1100px;margin:auto;}
+
+    .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+    .card {
+      background:white;border-radius:15px;padding:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:center;
+    }
+    .card h3 {margin-bottom:10px;color:#003366;}
+    .card p {font-size:16px;color:#555;}
+
+    .secao {
+      margin-top:40px;
+      background:white;
+      padding:20px;
+      border-radius:15px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .secao h2 {color:#003366;margin-bottom:15px;}
+
+    .item {
+      background:#eef;padding:12px;margin:8px 0;border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+      font-size:16px;
+    }
+
+    .btn {
+      background:#003366;color:white;padding:10px 20px;border:none;
+      border-radius:8px;font-weight:bold;cursor:pointer;margin:20px 10px 0 0;
+    }
+    .btn:hover {background:gold;color:#003366;}
+
+    @media print {
+      .btn, .voltar {display:none;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="voltar">⬅ Voltar ao Painel</a>
+    Relatórios do Sistema
+  </header>
+
+  <div class="main">
+
+    <!-- TODO O RELATÓRIO FICA AQUI -->
+    <div id="relatorio">
+
+      <!-- CARDS DE RESUMO -->
+      <div class="grid">
+        <div class="card">
+          <h3>Instituições</h3>
+          <p id="totalInstituicoes">0</p>
+        </div>
+        <div class="card">
+          <h3>Membros</h3>
+          <p id="totalMembros">0</p>
+        </div>
+        <div class="card">
+          <h3>Eventos</h3>
+          <p id="totalEventos">0</p>
+        </div>
+        <div class="card">
+          <h3>Doações</h3>
+          <p id="totalDoacoes">0</p>
+          <p id="somaDoacoes">💰 0 Kz</p>
+        </div>
+      </div>
+
+      <!-- RESUMO INTELIGENTE -->
+      <div class="secao">
+        <h2>📊 Resumo Inteligente</h2>
+        <p id="maiorDoacao"></p>
+        <p id="mediaDoacoes"></p>
+        <p id="topDoador"></p>
+        <p id="eventoRecente"></p>
+        <p id="eventosPorLocal"></p>
+      </div>
+
+      <!-- LISTAS PROFISSIONAIS -->
+      <div class="secao">
+        <h2>🏛 Instituições</h2>
+        <div id="listaInstituicoes"></div>
+      </div>
+
+      <div class="secao">
+        <h2>👥 Membros</h2>
+        <div id="listaMembros"></div>
+      </div>
+
+      <div class="secao">
+        <h2>📅 Eventos e Locais</h2>
+        <div id="listaEventos"></div>
+      </div>
+
+      <div class="secao">
+        <h2>💰 Doações e Doadores</h2>
+        <div id="listaDoacoes"></div>
+      </div>
+
+    </div> <!-- FIM DO RELATÓRIO -->
+
+    <!-- BOTÕES DE EXPORTAÇÃO -->
+    <button class="btn" onclick="window.print()">🖨 Exportar PDF</button>
+    <button class="btn" onclick="exportarWord()">📄 Exportar Word</button>
+    <button class="btn" onclick="exportarTXT()">📘 Exportar Bloco de Notas</button>
+
+  </div>
+
+  <script>
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    // Dados fixos simulados
+    let instituicoesFixas =
+    [
+    {nome:"Igreja Católica Apostólica Romana", local:"Angola", desc:"Igreja católica tradicional.", foto:"img/catolica.png"},
+      {nome:"Igreja Adventista do Sétimo Dia", local:"Angola", desc:"Igreja adventista.", foto:"img/adventista.jpg"},
+      {nome:"Igreja Assembleia de Deus", local:"Angola", desc:"Igreja Assembleia de Deus.", foto:"img/assembleia.jpg"},
+      {nome:"Igreja Assembleia de Deus Pentecostal", local:"Angola", desc:"Assembleia de Deus Pentecostal.", foto:"img/assembleia-pentecostal.jpg"},
+      {nome:"Igreja Universal do Reino de Deus (IURD)", local:"Angola", desc:"Igreja neopentecostal internacional.", foto:"img/iurd.jpg"},
+      {nome:"Igreja Mundial do Poder de Deus", local:"Angola", desc:"Igreja mundial neopentecostal.", foto:"img/mundial.jpg"},
+      {nome:"Igreja Tocoísta", local:"Angola", desc:"Igreja Tocoísta com origem angolana.", foto:"img/tocoi.jpg"},
+  
+      {nome:"Igreja Kimbanguista", local:"Angola", desc:"Igreja africana independente.", foto:"img/kimbanguista.jpg"},
+      {nome:"Igreja Evangélica Pentecostal de Angola (IEPA)", local:"Angola", desc:"Instituição evangélica pentecostal.", foto:"img/iepa.jpg"},
+      {nome:"Igreja Evangélica Congregacional em Angola (IECA)", local:"Angola", desc:"Congregacional histórica.", foto:"img/ieca.jpg"},
+      {nome:"Igreja Evangélica de Angola (IEA)", local:"Angola", desc:"Igreja evangélica histórica.", foto:"img/iea.jpg"},
+      {nome:"Igreja Evangélica Reformada de Angola (IERA)", local:"Angola", desc:"Igreja reformada evangélica.", foto:"img/iera.jpg"},
+      {nome:"Igreja Evangélica Luterana de Angola (IELA)", local:"Angola", desc:"Igreja luterana evangélica.", foto:"img/iela.jpg"},
+      {nome:"Igreja Evangélica Baptista em Angola", local:"Angola", desc:"Igreja batista evangélica.", foto:"img/baptista.jpg"},
+      {nome:"Igreja Evangélica Presbiteriana em Angola", local:"Angola", desc:"Igreja presbiteriana evangélica.", foto:"img/presbiteriana.jpg"},
+      {nome:"Igreja Metodista Unida em Angola", local:"Angola", desc:"Igreja metodista unida.", foto:"img/metodista.jpg"},
+      {nome:"Igreja do Nazareno", local:"Angola", desc:"Igreja do Nazareno.", foto:"img/nazareno.jpg"},
+     
+      
+      {nome:"Testemunhas de Jeová", local:"Angola", desc:"Comunidade cristã conhecida como Testemunhas de Jeová.", foto:"img/jeova.jpg"},
+      {nome:"Igreja Pentecostal Nova Jerusalém", local:"Angola", desc:"Igreja pentecostal inspirada na Nova Jerusalém.", foto:"img/nova-jerusalem.jpg"},      
+      
+      {nome:"Igreja Pentecostal Deus é Amor", local:"Angola", desc:"Igreja pentecostal Deus é Amor.", foto:"img/deus-amor.jpg"},
+      {nome:"Igreja Apostólica de Angola", local:"Angola", desc:"Instituição apostólica angolana.", foto:"img/apostolica.jpg"},
+      {nome:"Igreja Evangélica Missionária", local:"Angola", desc:"Igreja missionária evangélica.", foto:"img/missionaria.jpg"},
+      
+      {nome:"Igreja Ministério da Paz", local:"Angola", desc:"Ministério da Paz.", foto:"img/ministerio-paz.jpg"},
+    ];
+    
+
+    let membrosFixas = [
+      {nome: "João Manuel", funcao: "Pastor", instituicao:"Igreja Católica", desc: "Líder espiritual da comunidade.", foto: "img/membro1.jpg"},
+      {nome: "Maria Silva", funcao: "Corista", instituicao:"Igreja Adventista", desc: "Participa no coral da igreja.", foto: "img/membro2.jpg"},
+      {nome: "Pedro Gomes", funcao: "Tesoureiro", instituicao:"Assembleia de Deus", desc: "Responsável pelas finanças da instituição.", foto: "img/membro3.jpg"},
+      {nome: "Ana Paula", funcao: "Secretária", instituicao:"IURD", desc: "Organiza documentos e agenda da igreja.", foto: "img/membro4.jpg"},
+      {nome: "Carlos Alberto", funcao: "Missionário", instituicao:"Igreja Tocoísta", desc: "Atua em missões evangelísticas.", foto: "img/membro5.jpg"}
+    
+    ];
+
+    let eventosFixas = [
+      {titulo:"Culto de Domingo", data:"2026-04-26", local:"Igreja Central", instituicao:"Assembleia de Deus", desc:"Culto semanal com louvor e pregação.", foto:"img/evento1.jpg"},
+      {titulo:"Retiro Espiritual", data:"2026-05-10", local:"Monte Sinai", instituicao:"Igreja Adventista", desc:"Dias de oração e reflexão.", foto:"img/evento2.jpg"},
+      {titulo:"Conferência da Juventude", data:"2026-06-01", local:"Centro Comunitário", instituicao:"IURD", desc:"Evento voltado para jovens cristãos.", foto:"img/evento3.jpg"},
+      {titulo:"Semana da Família", data:"2026-07-15", local:"Igreja Batista", instituicao:"Igreja Batista", desc:"Atividades voltadas para fortalecimento da família.", foto:"img/evento4.jpg"},
+      {titulo:"Encontro de Mulheres", data:"2026-08-20", local:"Salão Paroquial", instituicao:"Igreja Católica", desc:"Reunião especial para mulheres da comunidade.", foto:"img/evento5.jpg"},
+      {titulo:"Congresso de Missões", data:"2026-09-05", local:"Arena Cristã", instituicao:"Igreja Tocoísta", desc:"Congresso internacional de missões.", foto:"img/evento6.jpg"},
+      {titulo:"Festival de Louvor", data:"2026-10-12", local:"Praça Central", instituicao:"Igreja Metodista", desc:"Grande festival com bandas e corais.", foto:"img/evento7.jpg"},
+      {titulo:"Natal Solidário", data:"2026-12-24", local:"Comunidade Esperança", instituicao:"Igreja Universal", desc:"Distribuição de alimentos e celebração natalina.", foto:"img/evento8.jpg"}
+    ];
+
+
+    let doacoesFixas = [
+      {nome: "Campanha Solidária - Luanda", valor: 50000, desc: "Doação destinada a famílias carentes em Luanda.", foto: "img/doacao1.jpg"},
+      {nome: "Projeto Esperança - Benguela", valor: 30000, desc: "Apoio a crianças em situação de vulnerabilidade.", foto: "img/doacao2.jpg"},
+      {nome: "Missão Vida - Huambo", valor: 45000, desc: "Doação para construção de escola comunitária.", foto: "img/doacao3.jpg"},
+      {nome: "Ação Cristã - Lubango", valor: 20000, desc: "Ajuda alimentar para comunidades rurais.", foto: "img/doacao4.jpg"},
+      {nome: "Fundo de Apoio - Cabinda", valor: 60000, desc: "Doação para assistência médica e hospitalar.", foto: "img/doacao5.jpg"}
+    ];
+    function atualizarRelatorio(){
+      let instituicoes = instituicoesFixas.concat(carregarLista("instituicoes"));
+      let membros = membrosFixas.concat(carregarLista("membros"));
+      let eventos = eventosFixas.concat(carregarLista("eventos"));
+      let doacoes = doacoesFixas.concat(carregarLista("doacoes"));
+
+      // Totais
+      document.getElementById("totalInstituicoes").innerText = instituicoes.length;
+      document.getElementById("totalMembros").innerText = membros.length;
+      document.getElementById("totalEventos").innerText = eventos.length;
+      document.getElementById("totalDoacoes").innerText = doacoes.length;
+
+      let soma = doacoes.reduce((acc,d)=> acc + Number(d.valor || 0), 0);
+      document.getElementById("somaDoacoes").innerText = "💰 " + soma + " Kz";
+
+      // RESUMO INTELIGENTE
+      let maior = doacoes.reduce((max,d)=> d.valor>max.valor?d:max, doacoes[0]);
+      document.getElementById("maiorDoacao").innerText = "💎 Maior doação: " + maior.nome + " — " + maior.valor + " Kz";
+
+      let media = soma / doacoes.length;
+      document.getElementById("mediaDoacoes").innerText = "📈 Média das doações: " + media.toFixed(2) + " Kz";
+
+      document.getElementById("topDoador").innerText = "🏆 Top doador: " + maior.nome;
+
+      let recente = eventos.sort((a,b)=> new Date(b.data) - new Date(a.data))[0];
+      document.getElementById("eventoRecente").innerText = "🕒 Evento mais recente: " + recente.nome + " — " + recente.data;
+
+      let locais = {};
+      eventos.forEach(e => locais[e.local] = (locais[e.local] || 0) + 1);
+      let locaisTexto = Object.entries(locais).map(l => `${l[0]}: ${l[1]} evento(s)`).join(" | ");
+      document.getElementById("eventosPorLocal").innerText = "📍 Eventos por local: " + locaisTexto;
+
+      // LISTAS
+      document.getElementById("listaInstituicoes").innerHTML =
+        instituicoes.map(i => `<div class='item'>🏛 ${i.nome}</div>`).join("");
+
+      document.getElementById("listaMembros").innerHTML =
+        membros.map(m => `<div class='item'>👤 ${m.nome}</div>`).join("");
+
+      document.getElementById("listaEventos").innerHTML =
+        eventos.map(e => `<div class='item'>📍 ${e.nome} — <b>${e.local}</b> (${e.data})</div>`).join("");
+
+      document.getElementById("listaDoacoes").innerHTML =
+        doacoes.map(d => `<div class='item'>💰 ${d.nome} — <b>${d.valor} Kz</b></div>`).join("");
+    }
+
+    atualizarRelatorio();
+
+    // EXPORTAR WORD (corrigido)
+    function exportarWord(){
+      let conteudo = document.getElementById("relatorio").innerText;
+      let blob = new Blob([conteudo], {type: "application/msword"});
+      let url = URL.createObjectURL(blob);
+
+      let a = document.createElement("a");
+      a.href = url;
+      a.download = "relatorio_publico.doc";
+      a.click();
+    }
+
+    // EXPORTAR TXT (corrigido)
+    function exportarTXT(){
+      let conteudo = document.getElementById("relatorio").innerText;
+      let blob = new Blob([conteudo], {type: "text/plain"});
+      let url = URL.createObjectURL(blob);
+
+      let a = document.createElement("a");
+      a.href = url;
+      a.download = "relatorio_publico.txt";
+      a.click();
+    }
+  </script>
+</body>
+</html>

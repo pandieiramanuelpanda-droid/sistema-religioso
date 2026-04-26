@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestão das Instituições Religiosas</title>
+  <style>
+    body {
+      margin:0;
+      font-family:Arial,sans-serif;
+      color:#333;
+      background:url("panda1.jpg") no-repeat center center fixed;
+      background-size: 100% 100%;
+    }
+    header {
+      background:rgba(0,51,102,0.9);
+      color:hsl(0, 1%, 19%);
+      padding:15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    header h1 {margin:0;font-size:20px; color: white;}
+    nav a {color:rgb(255, 255, 255);margin:0 10px;text-decoration:none;font-weight:bold;}
+    nav a:hover {text-decoration:underline;color:gold;}
+    .lang-select {background:rgb(255, 255, 255);color:#003366;border:none;padding:5px;font-weight:bold;border-radius:5px;}
+    .main {
+      text-align:center;
+      padding:50px 20px;
+      background:transparent;
+      border-radius:12px;
+      max-width:900px;
+      margin:40px auto;
+    }
+    .main h2 {font-size:28px;color:#f9fcfcc7;}
+    .main p {font-size:18px;max-width:700px;margin:20px auto; font-weight: 600; color: rgb(253, 252, 253);}
+    .grid {display:flex;justify-content:center;flex-wrap:wrap;margin-top:40px;}
+    .card {
+      background:rgb(7, 7, 7);
+      border:1px solid #ccc;
+      border-radius:10px;
+      width:200px;
+      margin:10px;
+      padding:20px;
+      text-align:center;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+    .card h3 {color:#f2f2f3;}
+    .versiculo {
+      margin-top:30px;
+      font-style:italic;
+      font-size:20px;
+      color:#ffffff;
+      opacity:1;
+      transition: opacity 0.5s ease;
+    }
+    footer {
+      background:rgba(0,51,102,0.9);
+      color:white;
+      text-align:center;
+      padding:10px;
+      margin-top:40px;
+    }
+    @media (max-width:768px){.grid{flex-direction:column;align-items:center;}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Portal das Instituições Religiosas</h1>
+    <div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="instituicoes.html">Instituições</a>
+        <a href="membros.html">Membros</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="relatorios.html">Relatórios</a>
+        <a href="doacoes.html">Doações</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <select class="lang-select" id="lang">
+        <option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="main">
+  
+    <p id="descricao">Simplifique a administração das instituições religiosas com esta aplicação inovadora: 
+    gerencie membros, líderes e eventos com facilidade, e gere relatórios detalhados.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3 id="inst">Instituições</h3>
+        <p id="instDesc">Visualize todas as instituições religiosas.</p>
+      </div>
+      <div class="card">
+        <h3 id="mem">Membros</h3>
+        <p id="memDesc">Consulte membros e líderes religiosos.</p>
+      </div>
+      <div class="card">
+        <h3 id="evt">Eventos</h3>
+        <p id="evtDesc">Descubra e acompanhe eventos religiosos.</p>
+      </div>
+      <div class="card">
+        <h3 id="rep">Relatórios</h3>
+        <p id="repDesc">Acesse relatórios e estatísticas.</p>
+      </div>
+      <div class="card">
+        <h3 id="doa">Doações</h3>
+        <p id="doaDesc">Acompanhe contribuições e transparência financeira.</p>
+      </div>
+    </div>
+
+    <div class="versiculo" id="versiculo"></div>
+  </div>
+
+  <footer><p>&copy; 2026 - Pandieira Graciano Manuel</p></footer>
+
+  <script>
+    // Versículos por idioma
+    const versiculos = {
+      pt:["O Senhor é o meu pastor; nada me faltará. (Salmos 23:1)","Tudo posso naquele que me fortalece. (Filipenses 4:13)","Confia no Senhor de todo o teu coração. (Provérbios 3:5)","Bem-aventurados os pacificadores. (Mateus 5:9)","Entrega o teu caminho ao Senhor. (Salmos 37:5)","Não se turbe o vosso coração. (João 14:1)","O Senhor é a minha fortaleza. (Salmos 18:2)","O Senhor é o meu socorro bem presente. (Salmos 46:1)","O Senhor é o meu guardador. (Salmos 121:5)","O Senhor é o meu provedor. (Filipenses 4:19)","O Senhor é o meu consolador. (2 Coríntios 1:3-4)","O Senhor é a minha esperança. (Jeremias 17:7)","Se Deus é por nós, quem será contra nós? (Romanos 8:31)","Sabemos que todas as coisas cooperam para o bem. (Romanos 8:28)","Jesus Cristo é o mesmo ontem, hoje e eternamente. (Hebreus 13:8)","A fé é o firme fundamento das coisas que se esperam. (Hebreus 11:1)"],
+      en:["The Lord is my shepherd; I shall not want. (Psalm 23:1)","I can do all things through Christ who strengthens me. (Philippians 4:13)","Trust in the Lord with all your heart. (Proverbs 3:5)"],
+      fr:["L'Éternel est mon berger: je ne manquerai de rien. (Psaume 23:1)","Je puis tout par celui qui me fortifie. (Philippiens 4:13)","Confie-toi à l'Éternel de tout ton cœur. (Proverbes 3:5)"]
+    };
+
+    // Traduções
+    const traducoes = {
+      pt:{headline:"Aplicação Web para Gestão das Instituições Religiosas",descricao:"Simplifique a administração das instituições religiosas com esta aplicação inovadora: gerencie membros, líderes e eventos com facilidade, e gere relatórios detalhados.",inst:"Instituições",instDesc:"Visualize todas as instituições religiosas.",mem:"Membros",memDesc:"Consulte membros e líderes religiosos.",evt:"Eventos",evtDesc:"Descubra e acompanhe eventos religiosos.",rep:"Relatórios",repDesc:"Acesse relatórios e estatísticas.",doa:"Doações",doaDesc:"Acompanhe contribuições e transparência financeira."},
+      en:{headline:"Web Application for Religious Institutions Management",descricao:"Simplify the administration of religious institutions with this innovative application: manage members, leaders, and events with ease, and generate detailed reports.",inst:"Institutions",instDesc:"View all religious institutions.",mem:"Members",memDesc:"Consult members and religious leaders.",evt:"Events",evtDesc:"Discover and follow religious events.",rep:"Reports",repDesc:"Access reports and statistics.",doa:"Donations",doaDesc:"Track contributions and financial transparency."},
+      fr:{headline:"Application Web pour la Gestion des Institutions Religieuses",descricao:"Simplifiez l'administration des institutions religieuses avec cette application innovante: gérez les membres, les dirigeants et les événements facilement, et générez des rapports détaillés.",inst:"Institutions",instDesc:"Voir toutes les institutions religieuses.",mem:"Membres",memDesc:"Consultez les membres et les dirigeants religieux.",evt:"Événements",evtDesc:"Découvrez et suivez les événements religieux.",rep:"Rapports",repDesc:"Accédez aux rapports et aux statistiques.",doa:"Dons",doaDesc:"Suivez les contributions et la transparence financière."}
+    };
+
+    function mudarIdioma(idioma){
+      const t = traducoes[idioma];
+            document.getElementById("inst").innerText=t.inst;
+      document.getElementById("instDesc").innerText=t.instDesc;
+      document.getElementById("mem").innerText=t.mem;
+      document.getElementById("memDesc").innerText=t.memDesc;
+      document.getElementById("evt").innerText=t.evt;
+      document.getElementById("evtDesc").innerText=t.evtDesc;
+      document.getElementById("rep").innerText=t.rep;
+      document.getElementById("repDesc").innerText=t.repDesc;
+      document.getElementById("doa").innerText=t.doa;
+      document.getElementById("doaDesc").innerText=t.doaDesc;
+
+      const listaVersiculos=versiculos[idioma];
+      const aleatorio=Math.floor(Math.random()*listaVersiculos.length);
+      const versiculoElem=document.getElementById("versiculo");
+      versiculoElem.style.opacity=0;
+      setTimeout(()=>{
+        versiculoElem.innerText=listaVersiculos[aleatorio];
+        versiculoElem.style.opacity=1;
+      },300);
+    }
+
+    document.getElementById("lang").addEventListener("change",function(){mudarIdioma(this.value);});
+    document.addEventListener("DOMContentLoaded",function(){mudarIdioma("pt");});
+  </script>
+</body>
+</html>

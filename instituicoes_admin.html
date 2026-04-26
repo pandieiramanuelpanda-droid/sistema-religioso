@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciar Instituições</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;margin:0;}
+    header {
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:22px;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:30px;max-width:800px;margin:auto;}
+    form {background:white;padding:20px;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    input, textarea {width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;}
+    .btn {background:#003366;color:white;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;}
+    .btn:hover {background:gold;color:#003366;}
+    .lista {margin-top:20px;}
+    .item {
+      background:#eef;
+      padding:15px;
+      margin:8px 0;
+      border-radius:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+    .item button {
+      border:none;
+      padding:6px 12px;
+      border-radius:6px;
+      cursor:pointer;
+      margin-left:5px;
+      color:white;
+    }
+    .item .editar {background:#006400;}
+    .item .editar:hover {background:#009900;}
+    .item .remover {background:#c00;}
+    .item .remover:hover {background:#900;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="admin.html" class="voltar">⬅ Voltar</a>
+    Gerenciar Instituições
+  </header>
+  <div class="main">
+    <form id="formInstituicao">
+      <input type="text" id="nomeInst" placeholder="Nome da Instituição" required>
+      <input type="text" id="localInst" placeholder="Localização" required>
+      <input type="file" id="fotoInst" accept="image/*" required>
+      <textarea id="descInst" placeholder="Descrição da Instituição"></textarea>
+      <button class="btn" type="submit">Cadastrar Instituição</button>
+    </form>
+
+    <h2>Lista de Instituições</h2>
+    <p id="total"></p>
+    <div class="lista" id="listaInstituicoes"></div>
+  </div>
+
+  <script>
+    function salvarLista(chave, lista){ localStorage.setItem(chave, JSON.stringify(lista)); }
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    let instituicoes = carregarLista("instituicoes");
+    let editIndex = null;
+
+    function atualizarInstituicoes(){
+      // 👉 contador automático
+      document.getElementById("total").innerHTML =
+        `<strong>Total de Instituições cadastradas:</strong> ${instituicoes.length}`;
+
+      // renderizar lista
+      document.getElementById("listaInstituicoes").innerHTML = instituicoes.map((i, idx) => 
+        `<div class="item">${i.nome} - ${i.local}
+          <div>
+            <button class="editar" onclick="editarInstituicao(${idx})">Editar</button>
+            <button class="remover" onclick="removerInstituicao(${idx})">Remover</button>
+          </div>
+        </div>`).join("");
+    }
+
+    document.getElementById("formInstituicao").addEventListener("submit", e=>{
+      e.preventDefault();
+      let file = document.getElementById("fotoInst").files[0];
+      let reader = new FileReader();
+      reader.onload = function(){
+        let novaInst = {
+          nome: document.getElementById("nomeInst").value,
+          local: document.getElementById("localInst").value,
+          foto: reader.result,
+          desc: document.getElementById("descInst").value
+        };
+        if(editIndex !== null){
+          instituicoes[editIndex] = novaInst;
+          editIndex = null;
+        } else {
+          instituicoes.push(novaInst);
+        }
+        salvarLista("instituicoes", instituicoes);
+        atualizarInstituicoes();
+        e.target.reset();
+      };
+      if(file){ reader.readAsDataURL(file); }
+      else {
+        let novaInst = {
+          nome: document.getElementById("nomeInst").value,
+          local: document.getElementById("localInst").value,
+          foto: editIndex !== null ? instituicoes[editIndex].foto : "",
+          desc: document.getElementById("descInst").value
+        };
+        if(editIndex !== null){
+          instituicoes[editIndex] = novaInst;
+          editIndex = null;
+        } else {
+          instituicoes.push(novaInst);
+        }
+        salvarLista("instituicoes", instituicoes);
+        atualizarInstituicoes();
+        e.target.reset();
+      }
+    });
+
+    function removerInstituicao(index){
+      instituicoes.splice(index,1);
+      salvarLista("instituicoes", instituicoes);
+      atualizarInstituicoes();
+    }
+
+    function editarInstituicao(index){
+      let inst = instituicoes[index];
+      document.getElementById("nomeInst").value = inst.nome;
+      document.getElementById("localInst").value = inst.local;
+      document.getElementById("descInst").value = inst.desc;
+      editIndex = index;
+    }
+
+    atualizarInstituicoes();
+  </script>
+
+  <script>
+  function aplicarConfiguracoes(){
+    let tema = localStorage.getItem("tema") || "claro";
+    document.body.classList.toggle("dark", tema === "escuro");
+
+    let idioma = localStorage.getItem("idioma") || "pt";
+    if(idioma === "en"){
+      document.querySelector("header").innerText = "System Settings";
+    } else if(idioma === "fr"){
+      document.querySelector("header").innerText = "Paramètres du système";
+    } else if(idioma === "es"){
+      document.querySelector("header").innerText = "Configuraciones del sistema";
+    }
+
+    let nomeAdmin = localStorage.getItem("nomeAdmin");
+    let fotoAdmin = localStorage.getItem("fotoAdmin");
+    if(nomeAdmin){
+      let h = document.querySelector("header");
+      h.innerHTML += `<div style="margin-top:10px;font-size:14px;">👤 ${nomeAdmin}</div>`;
+    }
+    if(fotoAdmin){
+      let h = document.querySelector("header");
+      h.innerHTML += `<img src="${fotoAdmin}" alt="Perfil" style="width:40px;height:40px;border-radius:50%;margin-top:10px;">`;
+    }
+
+    let notificacoes = localStorage.getItem("notificacoes") === "true";
+    if(notificacoes){
+      console.log("🔔 Notificações estão ativadas");
+    }
+  }
+
+  aplicarConfiguracoes();
+  </script>
+</body>
+</html>

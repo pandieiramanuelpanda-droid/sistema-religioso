@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatórios</title>
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;margin:0;}
+    header {
+      background:#003366;
+      color:white;
+      padding:20px;
+      text-align:center;
+      font-size:24px;
+      font-weight:bold;
+      position:relative;
+    }
+    header .voltar {
+      position:absolute;
+      left:20px;
+      top:20px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:bold;
+    }
+    header .voltar:hover {color:gold;}
+    .main {padding:40px;max-width:1000px;margin:auto;}
+    .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+    .card {
+      background:white;
+      border-radius:15px;
+      padding:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      text-align:center;
+      transition:transform 0.3s;
+    }
+    .card:hover {transform:translateY(-8px);}
+    .card h3 {margin-bottom:10px;color:#003366;}
+    .card p {font-size:16px;color:#555;}
+    .lista {margin-top:30px;}
+    .item {background:#eef;padding:10px;margin:5px 0;border-radius:8px;}
+    a {color:#003366;text-decoration:none;font-weight:bold;}
+    .btn {
+      background:#003366;color:white;padding:10px 20px;
+      border:none;border-radius:8px;font-weight:bold;cursor:pointer;
+      margin:20px 0;display:inline-block;
+    }
+    .btn:hover {background:gold;color:#003366;}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="admin.html" class="voltar">⬅ Voltar</a>
+    Relatórios do Sistema
+  </header>
+  <div class="main">
+    <div class="grid">
+      <div class="card">
+        <h3>Instituições</h3>
+        <p id="totalInstituicoes">0</p>
+      </div>
+      <div class="card">
+        <h3>Membros</h3>
+        <p id="totalMembros">0</p>
+      </div>
+      <div class="card">
+        <h3>Eventos</h3>
+        <p id="totalEventos">0</p>
+      </div>
+      <div class="card">
+        <h3>Doações</h3>
+        <p id="totalDoacoes">0</p>
+        <p id="somaDoacoes">💰 0 Kz</p>
+      </div>
+    </div>
+
+    <!-- Botão de atualização -->
+    <button class="btn" onclick="atualizarRelatorio()">🔄 Atualizar Relatório</button>
+
+    <div class="lista">
+      <h3>Últimas Instituições</h3>
+      <div id="ultimasInstituicoes"></div>
+      <h3>Últimos Membros</h3>
+      <div id="ultimosMembros"></div>
+      <h3>Últimos Eventos</h3>
+      <div id="ultimosEventos"></div>
+      <h3>Últimas Doações</h3>
+      <div id="ultimasDoacoes"></div>
+    </div>
+  </div>
+
+  <script>
+    function carregarLista(chave){ return JSON.parse(localStorage.getItem(chave)) || []; }
+
+    function atualizarRelatorio(){
+      let instituicoes = carregarLista("instituicoes");
+      let membros = carregarLista("membros");
+      let eventos = carregarLista("eventos");
+      let doacoes = carregarLista("doacoes");
+
+      // Totais
+      document.getElementById("totalInstituicoes").innerText = instituicoes.length;
+      document.getElementById("totalMembros").innerText = membros.length;
+      document.getElementById("totalEventos").innerText = eventos.length;
+      document.getElementById("totalDoacoes").innerText = doacoes.length;
+
+      // Soma das doações
+      let soma = doacoes.reduce((acc,d)=> acc + Number(d.valor || 0), 0);
+      document.getElementById("somaDoacoes").innerText = "💰 " + soma + " Kz";
+
+      // Últimos registros (mostrar até 3)
+      function mostrarUltimos(lista, elementoId, campo){
+        let ultimos = lista.slice(-3).reverse();
+        document.getElementById(elementoId).innerHTML = ultimos.map(i => `<div class="item">${i[campo] || JSON.stringify(i)}</div>`).join("");
+      }
+
+      mostrarUltimos(instituicoes,"ultimasInstituicoes","nome");
+      mostrarUltimos(membros,"ultimosMembros","nome");
+      mostrarUltimos(eventos,"ultimosEventos","nome");
+      mostrarUltimos(doacoes,"ultimasDoacoes","nome");
+    }
+
+    // Atualiza automaticamente ao carregar
+    atualizarRelatorio();
+  </script>
+</body>
+</html>
